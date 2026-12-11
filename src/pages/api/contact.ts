@@ -1,13 +1,12 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
+import { RESEND_API_KEY, CONTACT_TO_EMAIL } from 'astro:env/server';
 
 export const prerender = false;
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const POST: APIRoute = async ({ request, redirect }) => {
-  const resendApiKey = process.env.RESEND_API_KEY;
-  const contactToEmail = process.env.CONTACT_TO_EMAIL;
   const formData = await request.formData();
 
   if (formData.get('website')) {
@@ -30,16 +29,16 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     return redirect('/error', 303);
   }
 
-  if (!resendApiKey || !contactToEmail) {
+  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
     console.error('Missing RESEND_API_KEY or CONTACT_TO_EMAIL');
     return redirect('/error', 303);
   }
 
   try {
-    const resend = new Resend(resendApiKey);
+    const resend = new Resend(RESEND_API_KEY);
     const { error } = await resend.emails.send({
       from: 'Dumaguete Heritage Guide <onboarding@resend.dev>',
-      to: contactToEmail,
+      to: CONTACT_TO_EMAIL,
       replyTo: email,
       subject: `Dumaguete visitor inquiry: ${topic || 'General visitor information'}`,
       text: `Name: ${name}\nEmail: ${email}\nTopic: ${topic || 'General visitor information'}\n\n${message}`,
