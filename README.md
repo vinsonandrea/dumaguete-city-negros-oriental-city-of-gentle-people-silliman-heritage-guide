@@ -1,43 +1,75 @@
-# Astro Starter Kit: Minimal
+# Dumaguete Heritage Guide
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A responsive, multi-page cultural tourism guide for Dumaguete City, Negros Oriental. The project presents heritage landmarks, annual festivals, visitor etiquette, practical travel information, and an accessible tourism inquiry form.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Pages
 
-## 🚀 Project Structure
+- `/` — destination hero, overview, featured landmarks, festival previews, and navigation prompts
+- `/landmarks` — catalog of six heritage and natural attractions
+- `/festivals` — four annual celebrations and visitor etiquette guidance
+- `/visit` — travel information and an accessible visitor inquiry form
 
-Inside of your Astro project, you'll see the following folders and files:
+## Technology
+
+- Astro 7 with static file-based routing
+- Tailwind CSS 4 with custom `@theme` and dark-mode tokens
+- Paper cream, ink black, and academic maroon/gold 60–30–10 palette
+- GSAP + ScrollTrigger with reduced-motion safeguards
+- Persistent light/dark theme using `localStorage`
+- Structured TypeScript data arrays for landmarks and festivals
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/     Reusable page and section components
+├── data/           Typed landmark and festival catalogs
+├── layouts/        Shared page layout, header, and footer
+├── pages/          Four required routes
+├── scripts/        Multi-page-safe GSAP animations
+└── styles/         Tailwind entry point and design tokens
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Development
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Requirements: Node.js 22.23.4 or newer.
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+npm install
+npm run dev
+npm run check
+npm run build
+npm run preview
+```
 
-## 🧞 Commands
+The development server uses Astro's background process workflow:
 
-All commands are run from the root of the project, from a terminal:
+```sh
+npx astro dev --background
+npx astro dev status
+npx astro dev logs
+npx astro dev stop
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Deployment
 
-## 👀 Want to learn more?
+The project builds as a static Astro site and can be deployed directly to Vercel:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```sh
+npx vercel
+```
+
+For a production deployment:
+
+```sh
+npx vercel --prod
+```
+
+The visitor inquiry form requires:
+
+```text
+RESEND_API_KEY=re_your_api_key_here
+CONTACT_TO_EMAIL=tourism@example.com
+```
+
+Copy `.env.example` to `.env` for local development and configure the same variables in the Vercel project settings for production. Never commit real credentials.
