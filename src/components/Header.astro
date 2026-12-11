@@ -1,0 +1,85 @@
+---
+const pathname = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/landmarks', label: 'Landmarks' },
+  { href: '/festivals', label: 'Festivals' },
+  { href: '/visit', label: 'Visit' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-xl dark:border-paper/10 dark:bg-ink/90">
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+    <a href="/" class="group flex items-center gap-3" aria-label="Dumaguete heritage guide home">
+      <span class="grid h-10 w-10 place-items-center rounded-full bg-maroon font-display text-lg text-gold transition group-hover:rotate-6">D</span>
+      <span>
+        <strong class="block font-display text-lg leading-none text-ink dark:text-paper">Dumaguete</strong>
+        <span class="mt-1 block text-[0.65rem] font-bold uppercase tracking-[0.18em] text-ink/60 dark:text-paper/60">Heritage Guide</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'text-sm font-semibold transition hover:text-maroon dark:hover:text-gold',
+            pathname === link.href ? 'text-maroon dark:text-gold' : 'text-ink/70 dark:text-paper/70',
+          ]}
+          aria-current={pathname === link.href ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button id="theme-toggle" type="button" class="grid h-10 w-10 place-items-center rounded-full border border-ink/15 text-ink transition hover:bg-maroon/10 dark:border-paper/20 dark:text-paper dark:hover:bg-paper/10" aria-label="Switch to dark mode">
+        <svg class="sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+        </svg>
+      </button>
+      <button id="menu-toggle" type="button" class="grid h-10 w-10 place-items-center rounded-full border border-ink/15 text-ink dark:border-paper/20 dark:text-paper md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="hidden border-t border-ink/10 px-5 py-5 dark:border-paper/10 md:hidden" aria-label="Mobile navigation">
+    <div class="mx-auto flex max-w-7xl flex-col gap-1">
+      {links.map((link) => (
+        <a href={link.href} class:list={['rounded-xl px-4 py-3 text-sm font-semibold', pathname === link.href ? 'bg-maroon text-paper' : 'text-ink dark:text-paper']}>
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const themeToggle = document.querySelector('#theme-toggle');
+  const menuToggle = document.querySelector('#menu-toggle');
+  const mobileMenu = document.querySelector('#mobile-menu');
+
+  function syncThemeLabel() {
+    const isDark = document.documentElement.classList.contains('dark');
+    themeToggle?.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  themeToggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('dumaguete-theme', isDark ? 'dark' : 'light');
+    syncThemeLabel();
+  });
+
+  menuToggle?.addEventListener('click', () => {
+    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+    mobileMenu?.classList.toggle('hidden', isOpen);
+  });
+
+  syncThemeLabel();
+</script>

@@ -1,0 +1,24 @@
+---
+import type { Festival } from '../data/festivals';
+
+interface Props {
+  festival: Festival;
+}
+
+const { festival } = Astro.props;
+---
+
+<article class="reveal group grid overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper dark:border-paper/10 dark:bg-ink sm:grid-cols-[.8fr_1.2fr]">
+  <div class="relative min-h-64 overflow-hidden">
+    <img src={festival.image} alt={festival.imageAlt} loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+  </div>
+  <div class="flex flex-col p-7 sm:p-8">
+    <div class="flex items-center justify-between gap-4">
+      <span class="text-xs font-bold uppercase tracking-[0.17em] text-maroon dark:text-gold">{festival.month}</span>
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-gold/25 text-xs font-bold text-maroon dark:bg-maroon dark:text-gold">{festival.month.slice(0, 3)}</span>
+    </div>
+    <h3 class="mt-5 font-display text-3xl text-ink dark:text-paper">{festival.name}</h3>
+    <p class="mt-4 leading-7 text-ink/70 dark:text-paper/70">{festival.description}</p>
+    <p class="mt-6 border-t border-ink/10 pt-5 text-sm font-semibold text-maroon dark:border-paper/10 dark:text-gold">{festival.highlight}</p>
+  </div>
+</article>

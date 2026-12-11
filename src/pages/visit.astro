@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+  title="Visitor Guide & Tourism Desk | Dumaguete"
+  description="Plan your Dumaguete trip with transport, seasonal, tourism office, and visitor inquiry information."
+>
+  <PageHeader
+    eyebrow="Visitor guide & tourism desk"
+    title="Everything you need for a thoughtful visit"
+    description="Practical information for arriving, exploring, and connecting with Dumaguete's local tourism community."
+    image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOWiwZFcv5dg3g3mq__03YcicBtaQ0y5eBWMFm_HJycw&s=10"
+  />
+
+  <main>
+    <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <div class="reveal mb-12 max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.24em] text-maroon dark:text-gold">Practical visitor information</p>
+        <h2 class="mt-3 font-display text-4xl text-ink dark:text-paper sm:text-5xl">Plan your Dumaguete stay</h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <article class="reveal rounded-[2rem] border border-ink/10 bg-paper p-8 dark:border-paper/10 dark:bg-ink">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/25 text-lg text-maroon dark:bg-maroon dark:text-gold" aria-hidden="true">01</span>
+          <h3 class="mt-6 font-display text-2xl text-ink dark:text-paper">How to get here</h3>
+          <p class="mt-4 leading-7 text-ink/70 dark:text-paper/70">
+            Fly to Sibulan Airport (DGT), about 15 minutes from downtown, or arrive by ferry at Dumaguete Port from Siquijor, Cebu, Bohol, and Mindanao.
+          </p>
+          <p class="mt-4 text-sm font-semibold text-maroon dark:text-gold">Airport and port transfers are widely available.</p>
+        </article>
+        <article class="reveal rounded-[2rem] border border-ink/10 bg-paper p-8 dark:border-paper/10 dark:bg-ink">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/25 text-lg text-maroon dark:bg-maroon dark:text-gold" aria-hidden="true">02</span>
+          <h3 class="mt-6 font-display text-2xl text-ink dark:text-paper">Best months to visit</h3>
+          <p class="mt-4 leading-7 text-ink/70 dark:text-paper/70">
+            December to May generally brings the driest weather. The shoulder months offer fewer crowds, while June to November can be wetter and more changeable.
+          </p>
+          <p class="mt-4 text-sm font-semibold text-maroon dark:text-gold">Ideal: January–May for outdoor trips.</p>
+        </article>
+        <article class="reveal rounded-[2rem] border border-ink/10 bg-paper p-8 dark:border-paper/10 dark:bg-ink">
+          <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/25 text-lg text-maroon dark:bg-maroon dark:text-gold" aria-hidden="true">03</span>
+          <h3 class="mt-6 font-display text-2xl text-ink dark:text-paper">Tourism office</h3>
+          <p class="mt-4 leading-7 text-ink/70 dark:text-paper/70">
+            Dumaguete City Tourism Office assists with visitor information, local events, and responsible travel guidance.
+          </p>
+          <p class="mt-4 text-sm font-semibold text-maroon dark:text-gold">Monday–Friday · 8:00 AM–5:00 PM</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="feedback" class="bg-paper px-5 py-20 dark:bg-ink sm:px-8 lg:px-12 lg:py-28">
+      <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
+        <div class="reveal">
+          <p class="text-xs font-bold uppercase tracking-[0.24em] text-maroon dark:text-gold">Tourism inquiry</p>
+          <h2 class="mt-3 font-display text-4xl text-ink dark:text-paper sm:text-5xl">Ask us about your visit</h2>
+          <p class="mt-6 leading-7 text-ink/70 dark:text-paper/70">
+            Share a question or feedback to help shape a better visitor experience. Fields marked with an asterisk are required.
+          </p>
+          <div class="mt-8 rounded-2xl border border-maroon/15 bg-paper/60 p-5 text-sm leading-6 text-ink/70 dark:border-paper/10 dark:bg-paper/5 dark:text-paper/70">
+            <strong class="block text-maroon dark:text-gold">Travel well</strong>
+            Confirm transport schedules, permits, and opening hours directly with providers before departure.
+          </div>
+        </div>
+        <ContactForm />
+      </div>
+    </section>
+  </main>
+</BaseLayout>
